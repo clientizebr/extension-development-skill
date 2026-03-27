@@ -12,9 +12,19 @@ Quando ativa, o Claude Code sabe como:
 - Configurar extension points (sidebar, dashboard, aba do cliente)
 - Seguir as boas práticas de segurança e design (shadcn/ui)
 
-## Instalação
+## Instalação rápida
 
-### Opção 1: Por projeto (recomendado)
+```bash
+curl -fsSL https://raw.githubusercontent.com/clientizebr/extension-development-skill/main/install.sh | bash
+```
+
+Isso instala a skill globalmente no Claude Code. Funciona em todos os seus projetos.
+
+---
+
+### Instalação manual
+
+#### Opção 1: Por projeto (recomendado)
 
 Clone dentro do diretório `.claude/skills/` do seu projeto:
 
@@ -32,7 +42,7 @@ Adicione ao `.gitignore` se não quiser commitar a skill:
 
 Ou commite junto com o projeto para que toda a equipe tenha acesso.
 
-### Opção 2: Global (todos os projetos)
+#### Opção 2: Global (todos os projetos)
 
 Clone na pasta de skills pessoais do Claude Code:
 
