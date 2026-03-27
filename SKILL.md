@@ -273,10 +273,77 @@ const { data } = await res.json();
 
 ## MCP Server
 
-Clientize provides an MCP server for AI-assisted development at `/mcp/developer`. Developers can connect their Claude Code to it for contextual help. The server provides tools to list API endpoints, webhook events, OAuth scopes, and query workspace data.
+A Clientize oferece um servidor MCP em `/mcp/developer` autenticado via OAuth. Quando conectado, o Claude Code pode consultar endpoints da API, eventos de webhook, scopes, e até dados reais do workspace do parceiro.
+
+### Configurando o MCP no Claude Code
+
+Quando o usuário pedir para configurar o MCP da Clientize, use a skill `update-config` para adicionar o servidor MCP no settings.json do projeto (`.claude/settings.json`) ou pessoal (`~/.claude/settings.json`):
+
+```json
+{
+  "mcpServers": {
+    "clientize": {
+      "type": "url",
+      "url": "https://app.clientize.com.br/mcp/developer",
+      "headers": {
+        "Authorization": "Bearer ACCESS_TOKEN_AQUI"
+      }
+    }
+  }
+}
+```
+
+O `ACCESS_TOKEN` é obtido via client_credentials grant:
+
+```bash
+curl -X POST https://app.clientize.com.br/oauth/token \
+  -H "Content-Type: application/json" \
+  -d '{
+    "grant_type": "client_credentials",
+    "client_id": "SEU_CLIENT_ID",
+    "client_secret": "SEU_CLIENT_SECRET",
+    "scope": "customers:read catalog:read charges:read"
+  }'
+```
+
+### Tools disponíveis no MCP
+
+| Tool | O que faz |
+|------|-----------|
+| `list-api-endpoints` | Lista todos os endpoints da API v1 |
+| `list-webhook-events` | Lista todos os eventos de webhook |
+| `describe-webhook-event` | Mostra payload de exemplo de um evento |
+| `list-scopes` | Lista todos os scopes OAuth |
+| `validate-webhook-signature` | Valida uma assinatura HMAC (debug) |
+| `list-customers` | Lista clientes do workspace |
+| `get-customer` | Detalhes de um cliente |
+| `list-catalog-items` | Lista itens do catálogo |
+| `list-charges` | Lista cobranças |
+| `list-subscriptions` | Lista assinaturas |
+| `get-ledger-balance` | Saldo do workspace |
+| `create-customer` | Cria um cliente |
+| `create-webhook-endpoint` | Registra um endpoint de webhook |
+
+### Resources disponíveis no MCP
+
+| Resource | URI |
+|----------|-----|
+| Referência da API | `clientize://docs/api-reference` |
+| Eventos de Webhook | `clientize://docs/webhook-events` |
+| Guia de Autenticação | `clientize://docs/authentication` |
+| Primeiros Passos | `clientize://docs/getting-started` |
+
+### Prompts disponíveis no MCP
+
+| Prompt | O que faz |
+|--------|-----------|
+| `plan-extension` | Sugere scopes, webhooks e extension points para um app |
+| `scaffold-extension` | Gera a estrutura inicial de um app |
+| `debug-webhook` | Diagnostica problemas com webhooks |
 
 ## Reference
 
 - App Demo: https://github.com/clientizebr/app-demo
 - Partner Docs: https://app.clientize.com.br/partners/docs
 - App Bridge CDN: https://app.clientize.com.br/js/app-bridge.js
+- Install Skill: `curl -fsSL https://raw.githubusercontent.com/clientizebr/extension-development-skill/main/install.sh | bash`

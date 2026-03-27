@@ -81,6 +81,23 @@ Ou invoque manualmente:
 | Padrões de código | Callback de instalação, fetch de dados, verificação de session token |
 | Estrutura de projeto | Next.js com API routes, .env.local, páginas |
 
+## MCP Server
+
+A Clientize oferece um servidor MCP que o Claude Code pode usar para consultar a API, listar webhooks, e acessar dados reais do workspace durante o desenvolvimento.
+
+Após instalar a skill, peça ao Claude Code:
+
+```
+Configure o MCP da Clientize com client_id X e client_secret Y
+```
+
+O Claude Code vai adicionar o servidor MCP no `settings.json` automaticamente. Depois disso, ele pode:
+
+- Listar endpoints da API e scopes OAuth
+- Consultar clientes, catálogo, cobranças do workspace
+- Gerar estrutura de apps com o prompt `scaffold-extension`
+- Diagnosticar problemas com webhooks
+
 ## Recursos
 
 - [App Demo](https://github.com/clientizebr/app-demo) — App de exemplo funcional
